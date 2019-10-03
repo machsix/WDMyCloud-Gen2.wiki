@@ -1,6 +1,7 @@
 > From fox http://anionix.ddns.net/WDMyCloud/WDMyCloud-Gen2/_Unbricking_en.txt
 > One of success-story with this howto: 
 > https://community.wd.com/t/my-cloud-gen2-using-an-8tb-hdd-and-formatting-failure-error-code-600/221499/1
+> More info from https://community.wd.com/t/mainline-kernel-4-11-x-for-wd-my-cloud-gen2/211143/92
 
 
 0. Download these files:
@@ -27,18 +28,20 @@ mkswap /dev/sda1
 mkfs.ext4 /dev/sda3
 ```
 6. Install original WD recovery and reboot:
+```bash
 mkdir -p /mnt/usb /mnt/root
 mount /dev/sda3 /mnt/root
 mount /dev/sdb1 /mnt/usb
 cp -r /mnt/usb/boot /mnt/root/
 cd /mnt/root/boot
 rm uImage uRamdisk
-mv uImage-wdrecovery uImage
+mv uImage-wdrecovery uImage  #install kernel
 mv uRamdisk-wdrecovery uRamdisk
 cd /
 umount /mnt/root /mnt/usb
 sync
 reboot -f
+```
 
 7. After reboot device get old IP address and accessable via Web-GUI (Recovery mode). Use original firmware (.bin file) here.
 
