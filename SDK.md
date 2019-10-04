@@ -341,62 +341,162 @@ and configuration check.
 Prepare the necessary binaries of your application, and create a folder
 name that is the same name as the Package field in the apkg.rc file.
 
-    $ ls -R.:apkg.rc  bin  clean.sh  init.sh  install.sh  preinst.sh  remove.sh  start.sh  stop.sh./bin:utelnetd
+```bash
+$ ls -R.
+apkg.rc
+bin
+clean.sh
+init.sh
+install.sh
+preinst.sh
+remove.sh
+start.sh
+stop.sh
+./bin/utelnetd
+```
 
  
 
 **Create your own apkg.rc file**
-
-    Package:            utelnetdVersion:            10.10Packager:           WDEmail:              support@wdc.comHomepage:           http:// support.wdc.comDescription:        This is a simple demonstration to wrapped telnet daemon.Icon:               utelnetd.pngAddonShowName:      utelnetdAddonIndexPage:AddonUsedPort: InstDepend:InstConflict: StartDepend: StartConflict:CenterType:UserControl:MinFWVer:MaxFWVer:
+```
+Package:            utelnetd
+Version:            10.10
+Packager:           WD
+Email:              support@wdc.com
+Homepage:           http:// support.wdc.com
+Description:        This is a simple demonstration to wrapped telnet daemon.
+Icon:               utelnetd.png
+AddonShowName:      utelnetd
+AddonIndexPage:
+AddonUsedPort: 
+InstDepend:
+InstConflict: 
+StartDepend: 
+StartConflict:
+CenterType:
+UserControl:
+MinFWVer:
+MaxFWVer:
+```
 
  
 
 **Write preinst.sh**
-
-    #!/bin/shpath_src=$1path_des=$2#we do nothing here for utelnetd
+```bash
+#!/bin/sh
+path_src=$1
+path_des=$2
+#we do nothing here for utelnetd
+```
 
  
 
 **Write install.sh** (most apps will use this example)
-
-    #!/bin/shpath_src=$1path_des=$2mv $path_src $path_des
+```bash
+#!/bin/sh
+path_src=$1
+path_des=$2
+mv $path_src $path_des
+```
 
  
 
 **Write remove.sh** (most apps will use this example)
-
-    #!/bin/shpath=$1rm -f /usr/bin/utelnetd 2> /dev/nullrm -f /var/www/utelnetd >/dev/nullrm -rf $path
+```bash
+#!/bin/sh
+path=$1
+rm -f /usr/bin/utelnetd 2> /dev/null
+rm -f /var/www/utelnetd >/dev/null
+rm -rf $path
+```
 
  
 
 **Write init.sh**
 
-    #!/bin/shpath=$1#create linkln -s $path/sbin/utelnetd /usr/bin/utelnetdln -s $path/var/www/utelnetd /var/www#cmd on pre-installidx=0while [ $idx -lt 7 ]; do     mknod /dev/ptyp$idx c 2 $idx 2>/dev/null     mknod /dev/ttyp$idx c 3 $idx 2>/dev/null     idx=`expr $idx + 1`done
+```bash
+#!/bin/sh
 
- 
+path=$1
+
+#create link
+ln -s $path/sbin/utelnetd /usr/bin/utelnetd
+ln -s $path/var/www/utelnetd /var/www
+
+#cmd on pre-install
+idx=0
+while [ $idx -lt 7 ]; do
+     mknod /dev/ptyp$idx c 2 $idx 2>/dev/null
+     mknod /dev/ttyp$idx c 3 $idx 2>/dev/null
+     idx=`expr $idx + 1`
+done
+```
 
 **Write clean.sh**
+```bash
+#!/bin/sh
 
-    #!/bin/sh#remove linkrm -f /usr/bin/utelnetd  2> /dev/nullrm -f /var/www/utelnetd >/dev/nullrm -f /dev/ttyp*rm -f /dev/ptyp*
-
+#remove link
+rm -f /usr/bin/utelnetd  2> /dev/null
+rm -f /var/www/utelnetd >/dev/null
+rm -f /dev/ttyp*
+rm -f /dev/ptyp*
+```
  
 
 **Write start.sh**
 
-    #!/bin/sh#start daemonutelnetd -d
+```bash
+#!/bin/sh
 
- 
+#start daemon
+utelnetd -d
+```
 
 **Write stop.sh**
 
-    #!/bin/sh#stop daemonkillall utelnetd
+```bash
+#!/bin/sh
 
- 
+#stop daemon
+killall utelnetd
+```
 
 **Create Apps package using mksapkg**
 
-    [hostname ~ /mksapkg/utelnetd]$ lsapkg.rc  bin  clean.sh  init.sh  install.sh  preinst.sh  remove.sh  start.sh  stop.sh[hostname ~ /mksapkg/utelnetd]$ mksapkg -E -s -m WDMyCloudEX4============================================        mksapkg version: v1.1============================================utelnetd/utelnetd/remove.shutelnetd/apkg.rcutelnetd/clean.shutelnetd/apkg.signutelnetd/bin/utelnetd/bin/utelnetdutelnetd/utelnetd.pngutelnetd/init.shutelnetd/apkg.xmlutelnetd/install.shutelnetd/stop.shutelnetd/start.shutelnetd/preinst.sh***[../WDMyCloudEX4_utelnetd_1.00.bin(06192013)]NAS type:               WDMyCloudEX4module name:            utelnetdmodule versioin:        1.00packager:               WDheader length:          26659header checksum:        E40297BEAdd-ons "../WDMyCloudEX4_utelnetd_1.00.bin(06192013)" create!
+ ```bash
+[hostname ~ /mksapkg/utelnetd]$ ls
+apkg.rc  bin  clean.sh  init.sh  install.sh  preinst.sh  remove.sh  start.sh  stop.sh
+[hostname ~ /mksapkg/utelnetd]$ mksapkg -E -s -m WDMyCloudEX4
+============================================
+        mksapkg version: v1.1
+============================================
+utelnetd/
+utelnetd/remove.sh
+utelnetd/apkg.rc
+utelnetd/clean.sh
+utelnetd/apkg.sign
+utelnetd/bin/
+utelnetd/bin/utelnetd
+utelnetd/utelnetd.png
+utelnetd/init.sh
+utelnetd/apkg.xml
+utelnetd/install.sh
+utelnetd/stop.sh
+utelnetd/start.sh
+utelnetd/preinst.sh
+***[../WDMyCloudEX4_utelnetd_1.00.bin(06192013)]
 
+NAS type:               WDMyCloudEX4
+module name:            utelnetd
+module versioin:        1.00
+packager:               WD
+
+header length:          26659
+header checksum:        E40297BE
+
+Add-ons "../WDMyCloudEX4_utelnetd_1.00.bin(06192013)" create!
+```
  
 
 **What happens when the installed App doesn’t work?**
@@ -406,7 +506,10 @@ remove, enable, or disable due to improper shell script files creation.
 It is easy to solve this error by removing the installed package folder
 and sending a rescan command to the APKG daemon.
 
-    # rm -rf /mnt/HD/HD_a2/Nas_Prog/utelnetd# kill -USR1 `pidof apkg`
+```bash
+# rm -rf /mnt/HD/HD_a2/Nas_Prog/utelnetd
+# kill -USR1 `pidof apkg`
+```
 
 When you are at the stage of development, it is recommended not to
 install other Apps. This is because a clean environment will help you to
@@ -415,8 +518,14 @@ reduce development time for debugging.
 # <span id="createwebpage"></span>Create web page
 
 Check these items in the apkg.rc file:
-
-    Package:            hello...Icon:               hello.pngAddonShowName:      helloAddonIndexPage:     index.htmlAddonUsedPort:      …
+```
+Package:            hello
+...
+Icon:               hello.png
+AddonShowName:      hello
+AddonIndexPage:     index.html
+AddonUsedPort:      
+```
 
 Note: If your package does not require a GUI, make sure the
 AddonIndexPage field is empty.
@@ -437,11 +546,17 @@ When you implement cgi functions, you should link to /var/www/cgi-bin.
 Just write it down on init.sh script file. And remember to add remove
 link command on clean.sh script file.
 
-    ln -s $path/webpage /var/www/helloln -s $path/cgi/* /var/www/cgi-bin/
+```bash
+ln -s $path/webpage /var/www/hello
+ln -s $path/cgi/* /var/www/cgi-bin/
+```
 
 **Make sure the path of index file is correct. ex:**
 
-    AddonIndexPage:     index.html  -> you should have this file in /var/www/hello/index.htmlAddonIndexPage:     /web/index.html -> you should have this file in /var/www/hello/web/index.html
+```bash
+AddonIndexPage:     index.html  -> you should have this file in /var/www/hello/index.html
+AddonIndexPage:     /web/index.html -> you should have this file in /var/www/hello/web/index.html
+```
 
   
 ![](https://developer.westerndigital.com/content/dam/developer-portal/portal-assets/Page-Images/newBGs/wd/image013.jpg)
@@ -459,9 +574,12 @@ package.</span>
 
   
 2\. Add link command for the desc.xml file to init.sh
+```
+WEBPATH="/var/www/aMule/"
+Path=” /mnt/HD/HD_a2/Nas_Prog/aMule”
 
-    WEBPATH="/var/www/aMule/"Path=” /mnt/HD/HD_a2/Nas_Prog/aMule”ln -s $path/web/desc.xml  $WEBPATH
-
+ln -s $path/web/desc.xml  $WEBPATH
+```
   
 You can put “desc.xml” to anywhere in add-on package, but you must link
 the page to its folder.
@@ -473,9 +591,29 @@ language.
 
   
 The desc.xml example for Icecast:
-
-    <?xml version="1.0" encoding="utf-8"?><config>  <en-US>A free server software for streaming multimedia.</en-US>  <cs-CZ>Bezplatný serverový software pro vysílání multimediálního obsahu.</cs-CZ>  <de-DE>Eine kostenlose Serversoftware für das Streaming von Multimedia-Inhalten.</de-DE>  <es-ES>Software gratuito de servidor para transmitir contenido multimedia.</es-ES>  <fr-FR>logiciel serveur gratuit de diffusion de contenus multimédias.</fr-FR>  <hu-HU>Ingyenes kiszolgálószoftver a multimédiás tartalmak adatfolyam útján történ_ továbbításához.</hu-HU>  <it-IT>software server gratuito per lo streaming dei contenuti multimediali.</it-IT>  <ja-JP>マルチメディア ストリーミング用の無料サーバー ソフトウェア。</ja-JP>  <ko-KR>멀티미디어 스트리밍을 위한 무료 서버 소프트웨어.</ko-KR>  <no-NO>Et gratis serverprogram for direkteavspilling av multimedia.</no-NO>  <nl-NL>Een gratis serversoftware voor het streamen van multimedia.</nl-NL>  <pl-PL>Bezp_atne oprogramowanie serwerowe do strumieniowych transmisji danych multimedialnych.</pl-PL>  <pt-BR>Um software de servidor gratuito para fazer transmissão multimídia.</pt-BR>  <ru-RU>Бесплатное серверное программное обеспечение для потокового воспроизведения мультимедиа.</ru-RU>  <sv-SE>En gratis serverprogramvara för strömning av multimedia.</sv-SE>  <tr-TR>Multimedya akı_ına yönelik ücretsiz bir yazılım.</tr-TR>  <zh-CN>用于流式传输多媒体的免费服务器软件。</zh-CN>  <zh-TW>用於串流多媒體的免費伺服器軟體。</zh-TW></config>
-
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+  <en-US>A free server software for streaming multimedia.</en-US>
+  <cs-CZ>Bezplatný serverový software pro vysílání multimediálního obsahu.</cs-CZ>
+  <de-DE>Eine kostenlose Serversoftware für das Streaming von Multimedia-Inhalten.</de-DE>
+  <es-ES>Software gratuito de servidor para transmitir contenido multimedia.</es-ES>
+  <fr-FR>logiciel serveur gratuit de diffusion de contenus multimédias.</fr-FR>
+  <hu-HU>Ingyenes kiszolgálószoftver a multimédiás tartalmak adatfolyam útján történ_ továbbításához.</hu-HU>
+  <it-IT>software server gratuito per lo streaming dei contenuti multimediali.</it-IT>
+  <ja-JP>マルチメディア ストリーミング用の無料サーバー ソフトウェア。</ja-JP>
+  <ko-KR>멀티미디어 스트리밍을 위한 무료 서버 소프트웨어.</ko-KR>
+  <no-NO>Et gratis serverprogram for direkteavspilling av multimedia.</no-NO>
+  <nl-NL>Een gratis serversoftware voor het streamen van multimedia.</nl-NL>
+  <pl-PL>Bezp_atne oprogramowanie serwerowe do strumieniowych transmisji danych multimedialnych.</pl-PL>
+  <pt-BR>Um software de servidor gratuito para fazer transmissão multimídia.</pt-BR>
+  <ru-RU>Бесплатное серверное программное обеспечение для потокового воспроизведения мультимедиа.</ru-RU>
+  <sv-SE>En gratis serverprogramvara för strömning av multimedia.</sv-SE>
+  <tr-TR>Multimedya akı_ına yönelik ücretsiz bir yazılım.</tr-TR>
+  <zh-CN>用于流式传输多媒体的免费服务器软件。</zh-CN>
+  <zh-TW>用於串流多媒體的免費伺服器軟體。</zh-TW>
+</config>
+```
  
 
 Note: the translated app descriptions you add to desc.xml will be used
