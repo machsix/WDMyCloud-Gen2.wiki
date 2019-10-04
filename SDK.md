@@ -290,8 +290,8 @@ when daemon is initiated.
 
 When installing a new App, the following shell script will be called:
 ```bash
-    $UPLOAD_PATH/install.sh $UPLOAD_PATH $INST_PATH
-    $INST_PATH/init.sh $INST_PATH
+$UPLOAD_PATH/install.sh $UPLOAD_PATH $INST_PATH
+$INST_PATH/init.sh $INST_PATH
 ```
 
  
