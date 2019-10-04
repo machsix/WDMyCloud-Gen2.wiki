@@ -277,8 +277,11 @@ Header magic number definition: the last byte of magic number must be
 # <span id="shellscriptcalls"></span>WHEN WILL SHELL SCRIPT FILES BE CALLED?
 
 When the Web UI uploads an App package, it is installed to:
-
-    Example : module name is (MNAME) = utelnetddefault install path: (INST_PATH) = /mnt/HD/HD_a2/Nas_Prog/$MNAMEdefault upload path: (UPLOAD_PATH) = /mnt/HD/HD_a2/Nas_Prog/_install
+```
+Example : module name is (MNAME) = utelnetd
+default install path: (INST_PATH) = /mnt/HD/HD_a2/Nas_Prog/$MNAME
+default upload path: (UPLOAD_PATH) = /mnt/HD/HD_a2/Nas_Prog/_install
+```
 
 The install and upload path is scanned dynamically by the App server
 when daemon is initiated.
@@ -286,26 +289,32 @@ when daemon is initiated.
  
 
 When installing a new App, the following shell script will be called:
-
-    $UPLOAD_PATH/install.sh $UPLOAD_PATH $INST_PATH$INST_PATH/init.sh $INST_PATH
+```bash
+    $UPLOAD_PATH/install.sh $UPLOAD_PATH $INST_PATH
+    $INST_PATH/init.sh $INST_PATH
+```
 
  
 
 When removing an App, the following shell script will be called:
-
-    $INST_PATH/stop.sh$INST_PATH/clean.sh$INST_PATH/remove.sh $INST_PATH
+```
+$INST_PATH/stop.sh
+$INST_PATH/clean.sh
+$INST_PATH/remove.sh $INST_PATH
+```
 
  
 
 When enabling an App, the following shell script will be called:
-
-    $INST_PATH/start.sh
-
+```
+$INST_PATH/start.sh
+```
  
 
 When disabling an App, the following shell script will be called:
-
-    $INST_PATH/stop.sh
+```
+$INST_PATH/stop.sh
+```
 
   
 ![](https://developer.westerndigital.com/content/dam/developer-portal/portal-assets/Page-Images/newBGs/wd/image007.jpg)
